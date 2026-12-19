@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="toolbar">
+        <h1>Task List</h1>
+        <a class="btn" th:href="@{/tasks/create}">+ Create New Task</a>
+    </div>
+    <div class="alert" th:if="${message}" th:text="${message}">Message</div>
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasks}">
+            <td th:text="${task.title}">Title</td>
+            <td th:text="${task.dueDate}">Due Date</td>
+            <td><span th:class="${task.done} ? 'badge done' : 'badge pending'" th:text="${task.done ? 'Done' : 'Pending'}">Status</span></td>
+            <td class="actions">
+                <a th:href="@{/tasks/edit/{id}(id=${task.id})}">Edit</a>
+                <a th:unless="${task.done}" th:href="@{/tasks/mark/{id}(id=${task.id})}">Mark as Done</a>
+                <a class="danger" th:href="@{/tasks/delete/{id}(id=${task.id})}" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(tasks)}">
+            <td colspan="4" class="empty">No tasks yet. Create your first one.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
